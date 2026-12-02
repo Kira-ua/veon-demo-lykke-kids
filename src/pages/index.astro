@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Day from "../components/Day.astro";
+import Groups from "../components/Groups.astro";
+import Team from "../components/Team.astro";
+import Reviews from "../components/Reviews.astro";
+import Start from "../components/Start.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import geologicaCyr from "../assets/fonts/geologica-cyrillic-wght-normal.woff2?url";
+import { contacts } from "../data/site";
+
+const title = "Приватний дитячий садочок у Львові, Голоско — LYKKE kids";
+const description = "Садочок на вул. Під Голоском, 24-А: групи 2–6 років, Пн–Пт 8:00–19:00, 19 900 грн/міс з харчуванням і заняттями. Знайомство: +38 (068) 616 14 14.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ChildCare",
+  name: "LYKKE kids",
+  description: "Приватний дитячий садочок у Львові: групи 2–3, 4–5 і 5–6 років, садок вихідного дня.",
+  telephone: "+380686161414",
+  email: contacts.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Під Голоском, 24-А",
+    addressLocality: "Львів",
+    addressCountry: "UA",
+  },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "10:00", closes: "18:00" },
+  ],
+  hasMap: contacts.mapHref,
+  sameAs: [contacts.instagram, contacts.facebook],
+};
+---
+<Base lang="uk" title={title} description={description} bodyRec="R-012,R-018,SEO-R005,G-R003,MA-R004,S-R010">
+  <Fragment slot="head">
+    <link rel="preload" href={geologicaCyr} as="font" type="font/woff2" crossorigin data-rec="R-013" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Day />
+  <Groups />
+  <Team />
+  <Reviews />
+  <Start />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

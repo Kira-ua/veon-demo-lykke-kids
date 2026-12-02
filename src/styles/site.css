@@ -1,0 +1,111 @@
+/* LYKKE kids — shared page styles. Colours and fonts only through tokens.css. */
+html { overflow-x: clip; scrollbar-color: var(--color-brand) var(--color-morning); }
+body {
+  overflow-x: clip;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  padding-bottom: 0;
+}
+@media (max-width: 767.98px) {
+  body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px)); }
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+h1, h2, h3 {
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: var(--track-display);
+  line-height: var(--lh-head);
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); font-weight: 600; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+
+.container-wide { width: min(100% - 2 * var(--gutter), var(--container-wide)); margin-inline: auto; }
+.block { padding-block: var(--block-pad); }
+.paper-morning { background: var(--color-morning); }
+.paper-day { background: var(--color-day); }
+.paper-evening { background: var(--color-evening); color: var(--color-on-evening); --color-focus: var(--color-focus-evening); }
+.lead { font-size: var(--fs-lead); line-height: 1.45; }
+.muted { color: var(--color-muted); }
+.paper-evening .muted { color: var(--color-muted-on-evening); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Buttons and links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: var(--btn-h);
+  padding: 0 var(--s-3);
+  border-radius: var(--radius);
+  border: 0;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), transform 120ms var(--ease-out);
+}
+.btn:hover { background: var(--color-accent-hover); }
+.btn { white-space: nowrap; }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--color-line); color: var(--color-muted); cursor: not-allowed; transform: none; }
+@media (max-width: 359.98px) { .btn { padding-inline: var(--s-2); font-size: var(--fs-caption); } .btn svg { display: none; } }
+.btn:active { transform: scale(.98); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn--small { min-height: var(--tap); padding: 0 var(--s-2); font-size: var(--fs-caption); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out), text-decoration-thickness var(--dur-fast) var(--ease-out);
+}
+.text-link:hover { text-decoration-thickness: 2px; text-decoration-color: var(--color-accent); }
+.text-link:active { transform: scale(.98); }
+
+/* FutureLink in the LYKKE look: muted text with a dotted underline and a hint */
+.future-link {
+  min-height: var(--tap);
+  color: var(--color-muted);
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.future-link:hover { color: var(--color-text); }
+.future-link__note[aria-hidden="true"] { font-weight: 400; background: var(--color-text); color: var(--color-morning); }
+.paper-evening .future-link, .site-footer .future-link { color: var(--color-muted-on-evening); }
+.paper-evening .future-link:hover, .site-footer .future-link:hover { color: var(--color-on-evening); }
+.paper-evening .future-link__note[aria-hidden="true"], .site-footer .future-link__note[aria-hidden="true"] { background: var(--color-morning); color: var(--color-text); }
+
+/* Photos */
+.photo { display: block; width: 100%; height: auto; border-radius: var(--radius-photo); background: var(--color-accent-soft); }
+.photo-frame { margin: 0; min-width: 0; }
+.photo-frame figcaption { margin-top: var(--s-1); font-size: var(--fs-caption); color: var(--color-muted); }
+
+.section-head { display: grid; gap: var(--s-2); max-width: 46rem; margin-bottom: var(--s-5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .text-link:active { transform: none; }
+}
+
+/* Mobile bar (MobileBar.astro): hidden only once scripting runs; the script shows it after the first screen */
+.js .mobile-bar:not(.is-shown) { transform: translateY(100%); visibility: hidden; transition: transform 300ms var(--ease-out), visibility 0s linear 300ms; }

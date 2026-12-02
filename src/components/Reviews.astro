@@ -1,0 +1,61 @@
+---
+import { contacts, reviews } from "../data/site";
+---
+<section id="reviews" class="reviews paper-day block" aria-labelledby="reviews-title" data-rec="R-005,S-R012,G-R005,MA-R005">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="reviews-title">Що кажуть батьки</h2>
+      <p class="lead muted">Відгуки батьків з Google Maps — так, як їх написали.</p>
+    </div>
+
+    <ul class="quotes">
+      {reviews.map((r, i) => (
+        <li class="quote" data-reveal style={`--step: ${i}; --reveal-delay: ${i * 100}ms`}>
+          <figure>
+            <blockquote>
+              <p class="quote-lead">«{r.lead}»</p>
+            </blockquote>
+            <figcaption class="muted">{r.author ? `${r.author}, відгук у Google` : "Відгук у Google"}</figcaption>
+          </figure>
+          <details class="quote-more">
+            <summary>Читати повністю</summary>
+            <div class="quote-full">
+              {r.full.map((line) => <p>{line}</p>)}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ul>
+
+    <a class="text-link all" href={contacts.mapHref} target="_blank" rel="noopener" data-rec="R-005,R-014">Усі відгуки в Google</a>
+  </div>
+</section>
+
+<style>
+  .quotes { list-style: none; display: grid; gap: var(--s-6); }
+  .quote { display: grid; gap: var(--s-2); max-width: 46rem; }
+  .quote figure { margin: 0; display: grid; gap: var(--s-2); }
+  .quote blockquote { margin: 0; }
+  .quote-lead { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 400; line-height: 1.3; letter-spacing: -0.01em; }
+  .quote figcaption { font-size: var(--fs-caption); }
+  .quote-more summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+  }
+  .quote-more summary::-webkit-details-marker { display: none; }
+  .quote-more summary:hover { text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+  .quote-more[open] summary { color: var(--color-muted); }
+  .quote-full { display: grid; gap: var(--s-1); padding: var(--s-2) 0 0 var(--s-3); border-left: 2px solid var(--color-accent); max-width: 40rem; }
+  .all { margin-top: var(--s-5); }
+
+  @media (min-width: 900px) {
+    .quote { margin-left: calc(var(--step) * 16.666%); max-width: 58%; }
+  }
+</style>

@@ -1,0 +1,140 @@
+/* Hallmark · shape: day-timeline (hero → day → groups → team → reviews → start → contacts) · genre: editorial · theme: custom · job: visit · idea: "Один день у LYKKE з 8:00 до 19:00: час і світло ведуть сторінку" · vibe: "тепло, спокійно, точно, по-домашньому, без казок"
+ * paper: #FCE8DA/#FFFFFF/#33261E · accent: #EE8651 · display: Geologica · body: Golos Text · hero: H1 у дві сходинки з 8:00–19:00 над панорамою ранкової кімнати · nav: logo left, six anchors, phone + call button right, sticky · footer: inside the evening contacts block · imagery: client photos · signature: «годинник дня» — sticky time beside the real schedule, morning → day → evening paper
+ * axes: light/geometric-sans/chromatic-orange · posture: committed · surface: absolute · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: photos (client media is 2560px max, team portraits 720px), crops chosen per slot and no upscaling */
+/* Hallmark · waive 7b · --color-day: #FFFFFF · design/concept.md (veon-concept colors, «три світла дня»): the day paper is pure white by the approved concept; morning #FCE8DA and evening #33261E carry the warmth */
+/* Hallmark · finish F20 · .scale-groups 2 + 1 is the age staircase 2→6 (concept §8): Smart Start overlaps age 5, so its own row is the point */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Paper: three lights of the day */
+  --color-morning: #FCE8DA;
+  --color-day: #FFFFFF;
+  --color-evening: #33261E;
+  --color-bg: var(--color-day);
+  /* Text */
+  --color-text: #33261E;
+  --color-muted: #6E5A4B;
+  --color-brand: #836C5B;
+  --color-accent: #EE8651;
+  --color-on-accent: #33261E;
+  --color-accent-ink: var(--color-on-accent);
+  --color-on-evening: #FCE8DA;
+  --color-muted-on-evening: #C9B8AA;
+  --color-line: color-mix(in srgb, #836C5B 35%, transparent);
+  --color-line-evening: color-mix(in srgb, #C9B8AA 35%, transparent);
+  --color-accent-hover: color-mix(in srgb, #EE8651 82%, #FFFFFF);
+  --color-accent-soft: color-mix(in srgb, #EE8651 22%, #FCE8DA);
+  --color-focus: #33261E;
+  --color-focus-evening: #FCE8DA;
+
+  /* Type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --fs-caption: 0.9375rem;   /* 15 */
+  --fs-body: 1.0625rem;      /* 17 mobile → 18 */
+  --fs-lead: 1.25rem;        /* 20 → 22 */
+  --fs-h3: 1.375rem;         /* 22 → 30 */
+  --fs-h2: 1.875rem;         /* 30 → 48 */
+  --fs-h1: 2.5rem;           /* 40 → 72 */
+  --fs-h1-small: 1.375rem;
+  --fs-time: 2.5rem;         /* 40 → 96 */
+  --fs-price: 3rem;          /* 48 → 88 */
+  --lh-tight: 1.06;
+  --lh-head: 1.12;
+  --lh-body: 1.55;
+  --track-display: -0.015em;
+
+  /* Space: step 8 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 5rem;
+  --s-8: 6rem;
+  --s-9: 9rem;
+  --block-pad: var(--s-6);
+  --gutter: 1.5rem;          /* 24 → 48 → 80 */
+  --space: var(--gutter);
+  --container: 1200px;
+  --container-wide: 1360px;
+  --header-h: 64px;
+  --bar-h: 60px;
+
+  /* Shape */
+  --radius: 8px;
+  --radius-photo: 4px;
+  --tap: 44px;
+  --btn-h: 52px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --reveal-shift: 8px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 3rem;
+    --fs-body: 1.125rem;
+    --fs-lead: 1.375rem;
+    --fs-h3: 1.625rem;
+    --fs-h2: 2.5rem;
+    --fs-h1: 3.5rem;
+    --fs-h1-small: 1.625rem;
+    --fs-time: 4.5rem;
+    --fs-price: 4.5rem;
+    --block-pad: var(--s-8);
+    --header-h: 72px;
+    --reveal-shift: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: 5rem;
+    --fs-h3: 1.875rem;
+    --fs-h2: 3rem;
+    --fs-h1: 4.5rem;
+    --fs-h1-small: 1.875rem;
+    --fs-time: 6rem;
+    --fs-price: 5.5rem;
+    --block-pad: var(--s-9);
+  }
+}
+
+/* Self-hosted variable fonts (OFL, @fontsource-variable 5.3.0): Cyrillic (і ї є ґ) + Latin subsets. */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/geologica-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../assets/fonts/geologica-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../assets/fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Golos Text";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../assets/fonts/golos-text-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

@@ -1,0 +1,103 @@
+---
+import { Picture } from "astro:assets";
+import { contacts } from "../data/site";
+import adaptation from "../assets/photos/start-adaptatsiia.jpg";
+---
+<section id="start" class="start paper-evening block" aria-labelledby="start-title" data-rec="R-018">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="start-title">Як прийти на знайомство</h2>
+    </div>
+
+    <ol class="path">
+      <li>Ви телефонуєте</li>
+      <li>приходите подивитися садочок</li>
+      <li>підписуємо договір</li>
+    </ol>
+
+    <div class="start-grid">
+      <div class="docs">
+        <h3>Що потрібно для вступу</h3>
+        <ul class="docs-list">
+          <li>Для договору: паспорт, ідентифікаційний код і свідоцтво про народження дитини.</li>
+          <li>Для відвідування: довідка від педіатра про те, що дитина здорова й може відвідувати садочок.</li>
+        </ul>
+      </div>
+
+      <div class="first-days">
+        <h3>Перші дні без хвилювань</h3>
+        <p>Знайомимо дитину з простором, педагогами та іншими дітьми поступово, з повагою до її почуттів, потреб та індивідуального темпу.</p>
+        <p>Підтримуємо зв’язок із батьками, ділимося спостереженнями та разом шукаємо найкращий шлях до комфортного звикання.</p>
+      </div>
+
+      <figure class="photo-frame start-photo">
+        <Picture
+          src={adaptation}
+          formats={["webp"]}
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 900px) 380px, 100vw"
+          alt="Вихователька тримає малюка на руках і читає дітям книжку біля вікна"
+          class="photo"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+
+    <div class="call">
+      <p class="call-label">Зателефонуйте, щоб домовитися про знайомство</p>
+      <a class="call-phone num" href={contacts.phoneHref} data-rec="R-001">{contacts.phoneDisplay}</a>
+      <a class="text-link" href={contacts.viberHref} data-rec="SEO-R008">або напишіть у Viber</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .path {
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-weight: 400;
+    line-height: 1.3;
+    max-width: 52rem;
+    margin-bottom: var(--s-6);
+  }
+  .path li { display: inline; }
+  .path li + li::before { content: "→" / ""; color: var(--color-accent); margin-inline: 0.4em; }
+  .start-grid { display: grid; gap: var(--s-5); }
+  .docs, .first-days { display: grid; gap: var(--s-2); align-content: start; }
+  .docs-list { list-style: none; display: grid; gap: var(--s-2); }
+  .docs-list li { padding-left: var(--s-3); position: relative; }
+  .docs-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 12px; height: 2px; background: var(--color-accent); }
+  .first-days p { color: var(--color-muted-on-evening); }
+  .start-photo :global(img) { aspect-ratio: 1 / 1; object-fit: cover; }
+
+  .call { display: grid; gap: var(--s-1); justify-items: start; margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--color-line-evening); }
+  .call-label { font-size: var(--fs-lead); color: var(--color-muted-on-evening); }
+  .call-phone {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 8.4vw, var(--fs-price));
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 3px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-fast) var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .call-phone:hover { background-size: 100% 3px; }
+  .call-phone:active { transform: scale(.98); }
+
+  @media (min-width: 900px) {
+    .path { font-size: calc(var(--fs-h3) * 1.25); }
+    .start-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); column-gap: var(--s-5); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .call-phone { transition: none; }
+    .call-phone:active { transform: none; }
+  }
+</style>

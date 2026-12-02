@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { contacts } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — LYKKE kids" description="Такої сторінки немає. Поверніться на головну LYKKE kids або зателефонуйте: +38 (068) 616 14 14.">
+  <section id="hero" class="paper-morning block nf">
+    <div class="container nf-inner">
+      <h1>Такої сторінки немає</h1>
+      <p class="lead muted">Можливо, адреса змінилася. Усе головне про садочок — на головній сторінці.</p>
+      <div class="nf-actions">
+        <a class="btn" href="/">На головну</a>
+        <a class="text-link num" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 60svh; }
+  .nf-inner { display: grid; gap: var(--s-3); justify-items: start; }
+  h1 { font-size: var(--fs-h1); line-height: var(--lh-tight); }
+  .nf-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+</style>

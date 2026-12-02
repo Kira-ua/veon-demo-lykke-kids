@@ -1,0 +1,136 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, groups } from "../data/site";
+import weekendPhoto from "../assets/photos/weekend-konstruktor.jpg";
+
+const years = [2, 3, 4, 5, 6];
+const col = (age: number) => years.indexOf(age) + 1;
+---
+<section id="groups" class="groups paper-day block" aria-labelledby="groups-title" data-rec="R-002">
+  <div class="container">
+    <div class="groups-top">
+      <h2 id="groups-title">Групи і вартість</h2>
+      <div class="price">
+        <p class="price-num num">19 900 грн/міс</p>
+        <p class="lead">для кожної групи, <span class="num">Пн–Пт 8:00–19:00</span></p>
+      </div>
+    </div>
+
+    <div class="scale" data-reveal data-scale>
+      <ol class="scale-years" aria-hidden="true">
+        {years.map((y) => <li class="num">{y === 2 ? "2 роки" : y === 6 ? "6 років" : y}</li>)}
+      </ol>
+      <ul class="scale-groups">
+        {groups.map((g, i) => (
+          <li class="g" style={`--from: ${col(g.from)}; --to: ${col(g.to) + 1}; --i: ${i};`}>
+            <span class="g-bar" aria-hidden="true"></span>
+            <div class="g-body">
+              <p class="g-age num">{g.age}</p>
+              <h3>{g.name}</h3>
+              <p class="g-text">{g.text}</p>
+              {g.note && <p class="g-note">{g.note}</p>}
+              {g.future && <FutureLink note="Розділ у розробці">{g.future}</FutureLink>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="included">
+      <h3>У вартість входить</h3>
+      <p class="included-text">П’ятиразове збалансоване харчування, англійська, музика, рух, хореографія, футбол, арт-майстерні, заняття з логопедом і психологом, творчі майстерки, тематичні заходи та свята.</p>
+      <div class="included-actions">
+        <a class="btn" href={contacts.phoneHref}><Icon name="phone" /> Домовитися про знайомство</a>
+        <p class="muted young">Дитині ще немає двох років? Зателефонуйте, і ми підкажемо, з якого віку можна прийти до садочка.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="weekend paper-morning" data-rec="R-002,R-008">
+    <div class="container weekend-grid">
+      <figure class="photo-frame weekend-photo">
+        <Picture
+          src={weekendPhoto}
+          formats={["webp"]}
+          widths={[400, 640, 960]}
+          sizes="(min-width: 900px) 420px, 100vw"
+          alt="Малюк збирає вантажівку з конструктора на килимі в садочку"
+          class="photo"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="weekend-text">
+        <h3>Садок вихідного дня</h3>
+        <p class="weekend-hours num">Субота та неділя, 10:00–18:00</p>
+        <p>Вихідні, наповнені турботою, грою та відкриттями. Цікаві заняття, творчість, рухливі ігри та нові знайомства.</p>
+        <div class="weekend-actions">
+          <a class="btn" href={contacts.phoneHref}>Дізнатися вартість</a>
+          <FutureLink note="Розділ у розробці">Детальніше про садок вихідного дня</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups { padding-bottom: 0; }
+  .groups-top { display: grid; gap: var(--s-3); margin-bottom: var(--s-5); }
+  .price { display: grid; gap: var(--s-1); }
+  .price-num { font-family: var(--font-display); font-size: min(var(--fs-price), 12.5vw); font-weight: 700; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+
+  /* Age scale — mobile: vertical */
+  .scale-years { display: none; }
+  .scale-groups { list-style: none; display: grid; gap: var(--s-4); }
+  .g { display: grid; grid-template-columns: 6px minmax(0, 1fr); column-gap: var(--s-3); }
+  .g-bar { display: block; width: 6px; border-radius: 3px; background: var(--color-accent); transform-origin: top; transition: transform 500ms var(--ease-out); transition-delay: calc(var(--i) * 120ms); }
+  .g-body { display: grid; gap: var(--s-1); justify-items: start; padding-block: var(--s-1); }
+  .g-age { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; line-height: 1; }
+  .g-text { max-width: 34rem; }
+  .g-note { font-weight: 600; color: var(--color-brand); }
+
+  /* Motion 3: the bars draw once when the scale comes into view (only with JS, never with reduced motion) */
+  .js .scale[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+  .js .scale:not(.is-visible) .g-bar { transform: scaleY(0); }
+
+  .included { display: grid; gap: var(--s-3); margin-block: var(--s-6) var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--color-line); }
+  .included-text { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 400; line-height: 1.3; max-width: 46rem; }
+  .included-actions { display: grid; gap: var(--s-2); justify-items: start; }
+  .included-actions .btn { width: 100%; }
+  .young { max-width: 30rem; }
+
+  .weekend { padding-block: var(--s-6); }
+  .weekend-grid { display: grid; gap: var(--s-4); }
+  .weekend-photo :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  .weekend-text { display: grid; gap: var(--s-2); align-content: center; justify-items: start; max-width: 36rem; }
+  .weekend-hours { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 600; }
+  .weekend-actions { display: grid; gap: var(--s-1); justify-items: start; margin-top: var(--s-1); }
+
+  @media (min-width: 600px) {
+    .included-actions .btn { width: auto; }
+    .weekend-actions { grid-auto-flow: column; align-items: center; gap: var(--s-3); }
+  }
+  @media (min-width: 900px) {
+    .groups-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; }
+    .price { justify-items: end; text-align: right; }
+    .scale-years, .scale-groups { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 0; }
+    .scale-years { list-style: none; margin-bottom: var(--s-3); border-bottom: 1px solid var(--color-line); }
+    .scale-years li { padding: 0 0 var(--s-1); font-family: var(--font-display); font-weight: 600; color: var(--color-brand); border-left: 1px solid var(--color-line); padding-left: var(--s-1); }
+    .scale-groups { row-gap: var(--s-4); }
+    .g { grid-column: var(--from) / var(--to); grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); }
+    .g-bar { width: auto; height: 8px; border-radius: 4px; transform-origin: left; transition-duration: 700ms; }
+    .js .scale:not(.is-visible) .g-bar { transform: scaleX(0); }
+    .g-body { padding: 0 var(--s-3) 0 0; }
+    .included { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--s-3); }
+    .included-text { grid-column: 2; grid-row: 1 / span 2; }
+    .included-actions { grid-column: 1; grid-row: 2; align-self: end; }
+    .weekend { padding-block: var(--s-7); }
+    .weekend-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-6); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .g-bar { transition: none; }
+    .js .scale:not(.is-visible) .g-bar { transform: none; }
+  }
+</style>

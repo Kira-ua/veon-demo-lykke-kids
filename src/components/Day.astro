@@ -1,0 +1,139 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { day } from "../data/site";
+import photoLessons from "../assets/photos/day-zaniattia.jpg";
+import photoGames from "../assets/photos/day-ihry.jpg";
+
+// Own photos placed at the hour they belong to.
+const photos: Record<string, { src: ImageMetadata; alt: string; caption: string }> = {
+  "9:05": { src: photoLessons, alt: "Вихователька в помаранчевій футболці з малюками за столом з книжками", caption: "Комплексне заняття в групі" },
+  "15:30": { src: photoGames, alt: "Дві вихователі граються з дітьми на килимі в ігровій кімнаті", caption: "Активні ігри з вихователями" },
+};
+---
+<section id="day" class="day paper-day block" aria-labelledby="day-title">
+  <div class="container day-grid">
+    <div class="section-head day-head">
+      <h2 id="day-title">Як минає день у LYKKE kids</h2>
+      <p class="lead muted">Розклад будніх груп: навчання, творчість, рух і відпочинок протягом дня.</p>
+    </div>
+
+    <div class="clock" aria-hidden="true">
+      <div class="clock-inner">
+        <span class="clock-time num" data-clock-time>8:20</span>
+        <span class="clock-part" data-clock-part>Ранок</span>
+      </div>
+    </div>
+
+    <div class="schedule">
+      {day.map((part) => (
+        <div class="part" data-part={part.title}>
+          <h3>{part.title} <span class="part-range num">{part.range}</span></h3>
+          <ol class="items">
+            {part.items.map((item) => (
+              <li class="item" data-time={item.from}>
+                <span class="item-time num">{item.from}–{item.to}</span>
+                <span class="item-text">{item.text}</span>
+                {photos[item.from] && (
+                  <figure class="photo-frame item-photo">
+                    <Picture
+                      src={photos[item.from].src}
+                      formats={["webp"]}
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      alt={photos[item.from].alt}
+                      class="photo"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption>{photos[item.from].caption}</figcaption>
+                  </figure>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+
+      <div class="meals">
+        <h3>Харчування у садочку</h3>
+        <p>У будніх групах діти їдять п’ять разів на день: сніданок, перекус, обід, підвечірок і вечерю. Меню розробили лікар-дієтолог і шеф-кухар. Страви готуємо без напівфабрикатів, а фрукти подаємо щодня.</p>
+        <FutureLink note="Розділ у розробці">Детальніше про день у садочку</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Motion 2: the clock follows the item being read (desktop only, where the clock is shown).
+  const timeEl = document.querySelector<HTMLElement>("[data-clock-time]");
+  const partEl = document.querySelector<HTMLElement>("[data-clock-part]");
+  const items = document.querySelectorAll<HTMLElement>(".item[data-time]");
+  const wide = window.matchMedia("(min-width: 1024px)");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (timeEl && partEl && items.length && "IntersectionObserver" in window) {
+    let current = timeEl.textContent ?? "";
+    const show = (time: string, part: string) => {
+      if (time === current || !wide.matches) return;
+      current = time;
+      timeEl.textContent = time;
+      partEl.textContent = part;
+      if (!reduce.matches) {
+        timeEl.animate(
+          [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 250, easing: "cubic-bezier(.2,.7,.2,1)" },
+        );
+      }
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          const part = el.closest<HTMLElement>("[data-part]")?.dataset.part ?? "";
+          show(el.dataset.time ?? "", part);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>
+
+<style>
+  .day-grid { display: grid; gap: var(--s-4); }
+  .clock { display: none; }
+  .part + .part { margin-top: var(--s-5); }
+  .part h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); padding-bottom: var(--s-2); border-bottom: 2px solid var(--color-accent); }
+  .part-range { display: block; font-family: var(--font-body); font-size: var(--fs-body); font-weight: 400; letter-spacing: 0; color: var(--color-muted); }
+  .items { list-style: none; }
+  .item {
+    display: grid;
+    grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+    column-gap: var(--s-2);
+    padding-block: var(--s-2);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .item-time { font-family: var(--font-display); font-weight: 600; color: var(--color-brand); }
+  .item-text { min-width: 0; }
+  .item-photo { grid-column: 1 / -1; margin-top: var(--s-2); }
+  .item-photo :global(img) { aspect-ratio: 3 / 2; object-fit: cover; }
+  .meals { margin-top: var(--s-5); display: grid; gap: var(--s-2); justify-items: start; max-width: 40rem; }
+
+  @media (max-width: 479.98px) {
+    .item { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+    .item-time { font-size: var(--fs-caption); }
+  }
+
+  @media (min-width: 1024px) {
+    .day-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-3); row-gap: 0; }
+    .day-head { grid-column: 1 / -1; }
+    .clock { display: block; grid-column: 1 / 5; }
+    .clock-inner { position: sticky; top: calc(var(--header-h) + var(--s-6)); display: grid; gap: var(--s-1); }
+    .clock-time { font-family: var(--font-display); font-size: var(--fs-time); font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--color-text); }
+    .clock-part { font-size: var(--fs-lead); color: var(--color-muted); }
+    .clock-time::after { content: ""; display: block; width: 3.5rem; height: 4px; margin-top: var(--s-2); background: var(--color-accent); border-radius: 2px; }
+    .schedule { grid-column: 5 / 12; }
+    .item-photo { margin-block: var(--s-3) var(--s-1); }
+  }
+</style>

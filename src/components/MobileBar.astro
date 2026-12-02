@@ -1,0 +1,60 @@
+---
+// Phone-only bottom bar (R-003): appears once the first screen is gone, hides over the contacts block.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<nav class="mobile-bar" aria-label="Швидкий зв’язок" data-mobile-bar data-rec="R-003,G-R005,MA-R003">
+  <a class="mb-call" href={contacts.phoneHref}><Icon name="phone" /> Подзвонити</a>
+  <a class="mb-write" href={contacts.viberHref} data-rec="SEO-R008"><Icon name="chat" /> Viber</a>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-mobile-bar]");
+  const hero = document.getElementById("hero");
+  const contactsEl = document.getElementById("contacts");
+  if (bar && hero && contactsEl && "IntersectionObserver" in window) {
+    let heroVisible = true;
+    let contactsVisible = false;
+    const sync = () => bar.classList.toggle("is-shown", !heroVisible && !contactsVisible);
+    new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(([e]) => { contactsVisible = e.isIntersecting; sync(); }).observe(contactsEl);
+  }
+</script>
+
+<style>
+  .mobile-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--color-evening);
+    border-top: 1px solid var(--color-line-evening);
+    transition: transform 300ms var(--ease-out), visibility 0s linear 0s;
+  }
+  .mobile-bar a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-1);
+    font-weight: 600;
+    text-decoration: none;
+    min-height: var(--tap);
+  }
+  .mobile-bar a:active { transform: scale(.98); }
+  .mb-call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .mb-write { color: var(--color-on-evening); --color-focus: var(--color-focus-evening); }
+  .mobile-bar a:focus-visible { outline-offset: -4px; }
+
+  @media (min-width: 768px) {
+    .mobile-bar { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-bar { transition: none; }
+    .mobile-bar a:active { transform: none; }
+  }
+</style>

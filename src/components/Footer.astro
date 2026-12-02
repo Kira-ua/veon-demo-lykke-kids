@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import logoLight from "../assets/logo/lykke-logo-light.png";
+import { contacts, nav } from "../data/site";
+
+const future = ["Події", "Садок вихідного дня", "Smart Start", "Часті запитання", "Політика конфіденційності"];
+---
+<footer class="site-footer paper-evening">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#hero" aria-label="LYKKE kids — на початок сторінки">
+        <Image src={logoLight} alt="" width={150} height={44} format="png" loading="lazy" />
+      </a>
+      <p class="muted">Приватний дитячий садочок у Львові.</p>
+    </div>
+
+    <nav aria-label="Розділи сторінки">
+      <ul class="footer-list">
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <ul class="footer-list footer-future">
+      {future.map((label) => <li><FutureLink note="Розділ у розробці">{label}</FutureLink></li>)}
+    </ul>
+
+    <div class="footer-contacts">
+      <a class="num" href={contacts.phoneHref}>{contacts.phoneDisplay}</a>
+      <a href={contacts.emailHref}>{contacts.email}</a>
+      <div class="footer-social">
+        <a href={contacts.instagram} target="_blank" rel="noopener" data-rec="S-R011">Instagram</a>
+        <a href={contacts.facebook} target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="muted">© LYKKE kids</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--s-6) var(--s-4); }
+  .footer-grid { display: grid; gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--color-line-evening); }
+  .footer-brand { display: grid; gap: var(--s-2); justify-items: start; align-content: start; }
+  .footer-logo { display: inline-flex; min-height: var(--tap); align-items: center; }
+  .footer-logo img { width: 128px; height: auto; }
+  .footer-list { list-style: none; display: grid; }
+  .footer-list a, .footer-contacts a {
+    display: inline-flex; align-items: center; min-height: var(--tap);
+    color: var(--color-on-evening); text-decoration: none;
+  }
+  .footer-list a:hover, .footer-contacts a:hover { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--color-accent); }
+  .footer-future :global(.future-link) { text-decoration: none; font-weight: 400; }
+  .footer-future :global(.future-link__note) { left: 0; transform: translate(0, -4px); }
+  .footer-future :global(.future-link:hover .future-link__note), .footer-future :global(.future-link:focus-visible .future-link__note) { transform: translate(0, 0); }
+  .footer-contacts { display: grid; justify-items: start; align-content: start; }
+  .footer-social { display: flex; gap: var(--s-3); }
+  .footer-bottom { margin-top: var(--s-5); font-size: var(--fs-caption); }
+
+  @media (min-width: 700px) {
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .footer-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 3fr); column-gap: var(--s-4); }
+  }
+</style>
